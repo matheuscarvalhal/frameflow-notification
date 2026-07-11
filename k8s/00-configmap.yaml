@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frameflow-notification-config
+  namespace: frameflow
+data:
+  KAFKA_BOOTSTRAP_SERVERS: redpanda:29092
+  NOTIFICATION_TOPIC: frameflow.notification.requested
+  NOTIFICATION_CONSUMER_GROUP_ID: frameflow-notification-service
+  MAIL_HOST: mailpit
+  MAIL_PORT: "1025"
+  MAIL_FROM: no-reply@frameflow.local

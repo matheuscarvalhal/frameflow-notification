@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frameflow-notification
+  namespace: frameflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frameflow-notification
+  template:
+    metadata:
+      labels:
+        app: frameflow-notification
+    spec:
+      containers:
+        - name: frameflow-notification
+          image: frameflow-notification:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8082
+          envFrom:
+            - configMapRef:
+                name: frameflow-notification-config
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8082
+            initialDelaySeconds: 20
+            periodSeconds: 10
