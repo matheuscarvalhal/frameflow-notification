@@ -1,0 +1,51 @@
+# Build Maven
+/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven wrapper/cache local
+.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.properties
+
+# Logs
+*.log
+logs/
+
+# Runtime local
+/uploads/
+/outputs/
+/tmp/
+*.zip
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wmv
+*.flv
+*.webm
+
+# IDEs
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.project
+.classpath
+.settings/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Docker/local
+.docker/
